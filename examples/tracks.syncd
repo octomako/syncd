@@ -1,0 +1,18 @@
+---
+title = "Tracks"
+
+[tracks.main]
+kind = "lyrics"
+language = "ja"
+
+[tracks.romaji]
+kind = "lyrics"
+language = "ja-Latn"
+parent = "main"
+---
+
+[00:00.000 -> 00:03.000] @track(main)
+真夜中(600) の(200) ドア(700)
+
+[00:00.000 -> 00:03.000] @track(romaji)
+mayonaka(600) no(200) doa(700)

@@ -1,0 +1,9 @@
+---
+title = "Escaping"
+---
+
+[00:00.000 -> 00:04.000]
+Use(200) \#hashtag(500) and(200) \@mention(500)
+
+[00:04.000 -> 00:08.000]
+Literal(300) \(parentheses\)(600) and(200) \{braces\}(600)

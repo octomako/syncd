@@ -1,0 +1,12 @@
+---
+title = "Tags"
+---
+
+[00:00.000 -> 00:03.000] @align(left)
+Left(400) aligned(600)
+
+[00:03.000 -> 00:06.000] @align(center)
+Center(400) aligned(600)
+
+[00:06.000 -> 00:09.000] @align(right)
+Top(300) right(400)

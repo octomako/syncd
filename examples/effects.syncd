@@ -1,0 +1,12 @@
+---
+title = "Effects"
+---
+
+[00:00.000 -> 00:03.000]
+#big { Hello(500) } world(700)
+
+[00:03.000 -> 00:06.000]
+#small { This(300) is(200) quiet(600) }
+
+[00:06.000 -> 00:09.000]
+#wobble { Everything(800) } is(200) moving(500)

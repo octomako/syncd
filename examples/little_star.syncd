@@ -1,0 +1,25 @@
+---
+title = "Twinkle, Twinkle, Little Star"
+artist = "Traditional"
+
+[tracks.main]
+kind = "lyrics"
+---
+
+[00:00.000 -> 00:03.000] @track(main) @align(center)
+#small { Twinkle(500) twinkle(500) } little(300) star(700)
+
+[00:03.000 -> 00:06.000] @track(main) @align(center)
+How(300) I(200) wonder(600) what(300) you(200) are(700)
+
+[00:06.000 -> 00:09.000] @track(main) @align(center)
+#big(amount=1.25) { Up(400) above(500) } the(200) world(500) so(200) high(600)
+
+[00:09.000 -> 00:12.000] @track(main) @align(center)
+Like(300) a(150) #wobble(amount=0.3, speed=1.5) { diamond(700) } in(200) the(200) sky(700)
+
+[00:12.000 -> 00:15.000] @track(main) @align(center)
+#small { Twinkle(500) twinkle(500) } little(300) star(700)
+
+[00:15.000 -> 00:18.000] @track(main) @align(center)
+How(300) I(200) wonder(600) what(300) you(200) are(700)
