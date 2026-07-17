@@ -1,4 +1,5 @@
 export type Position = {
+    offset: number
     line: number
     column: number
 }
@@ -9,12 +10,12 @@ export type Span = {
 }
 
 export namespace position {
-    export function create(line: number, column: number): Position {
-        return { line, column }
+    export function create(line: number, column: number, offset: number): Position {
+        return { line, column, offset }
     }
 
     export function zero() {
-        return create(0, 0)
+        return create(0, 0, 0)
     }
 
     export function eq(a: Position, b: Position): boolean {

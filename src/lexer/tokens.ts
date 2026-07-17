@@ -6,17 +6,26 @@ export enum TokenKind {
     RBracket, // ]
     LParen, // (
     RParen, // )
+    LBrace, // {
+    RBrace, // }
     Arrow, // ->
     At, // @
+    Eq, // =
+    Comma, // ,
+    Hash, // #
     Escape, // "\"
-    HeaderBound, // "---"
+    Newline, // \n
 
     // elements
     Timestamp, // "00:00.000"
-    Identifier, // abc123
+    Word, // abc123
     String, // "hey"
-    Number, // 1234
+    Integer, // 1234
+    Float, // 1.32
     Boolean, // true/false
+
+    // sections
+    Header,
 }
 
 export interface Token {
@@ -29,9 +38,14 @@ export namespace tokens {
         return { kind, span }
     }
 
+    export function lexeme(source: string, token: Token): string {
+        return source.slice(token.span.start.offset, token.span.end.offset)
+    }
+
     export function tostring(token: Token): string {
         const start = token.span.start
         const end = token.span.end
-        return `Token(kind: ${TokenKind[token.kind]}, span: ${start.line}:${start.column} -> ${end.line}:${end.column})`
+
+        return `${TokenKind[token.kind]}(${start.line}:${start.column} -> ${end.line}:${end.column})`
     }
 }

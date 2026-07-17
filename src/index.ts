@@ -1,8 +1,11 @@
+import { file } from "bun"
 import { Tokenizer } from "./lexer/tokenizer"
 import { tokens, type Token } from "./lexer/tokens"
 
-const tokenizer = new Tokenizer("[00:00.212 -> 00:00.803] ")
-const buffer: string[] = []
+const src = await file("./examples/little_star.syncd").text()
+
+const tokenizer = new Tokenizer(src)
+const buffer: Token[] = []
 
 while (true) {
     const token = tokenizer.next_token()
@@ -11,7 +14,6 @@ while (true) {
         break
     }
 
-    buffer.push(tokens.tostring(token))
+    console.log(tokens.tostring(token))
+    buffer.push(token)
 }
-
-console.log(buffer)
