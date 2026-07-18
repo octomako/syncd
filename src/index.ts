@@ -1,6 +1,6 @@
 import { file } from "bun"
 import { Tokenizer } from "./lexer/tokenizer"
-import { tokens, type Token } from "./lexer/tokens"
+import { TokenKind, tokens, type Token } from "./lexer/tokens"
 
 const src = await file("./examples/little_star.syncd").text()
 
@@ -14,6 +14,19 @@ while (true) {
         break
     }
 
-    console.log(tokens.tostring(token))
     buffer.push(token)
+}
+
+// reconstructed source
+// no trivia included (except newlines)
+for (let token of buffer) {
+    if (token.kind === TokenKind.Header) {
+        console.write("---\n")
+    }
+
+    console.write(tokenizer.lexeme(token))
+
+    if (token.kind === TokenKind.Header) {
+        console.write("---")
+    }
 }

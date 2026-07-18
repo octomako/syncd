@@ -51,6 +51,10 @@ export class Tokenizer {
         throw "unexpected character"
     }
 
+    public lexeme(token: Token): string {
+        return this.source.slice(token.span.start.offset, token.span.end.offset)
+    }
+
     // parsers
 
     // parse word (alphanum until interrupted)
