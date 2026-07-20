@@ -14,7 +14,7 @@ export class Tokenizer {
         private readonly emitter: Emitter,
     ) {}
 
-    public next_token(): Token | null {
+    public next(): Token {
         // eat header and parse toml
         if (!this.has_header && this.cursor === 0 && this.is_header_boundary()) {
             this.has_header = true
@@ -25,7 +25,7 @@ export class Tokenizer {
 
         const next = this.peek()
         if (next === null) {
-            return null
+            return Token.eof(Span.cursor(this.position()))
         }
 
         if (next == "\n") {

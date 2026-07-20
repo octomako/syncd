@@ -27,7 +27,8 @@ export enum TokenKind {
     // sections
     Header,
 
-    // error
+    // label
+    EndOfFile,
     Error,
 }
 
@@ -61,6 +62,10 @@ export class Token {
         const end = token.span.end
 
         return `${TokenKind[token.kind]}(${start.line}:${start.column} -> ${end.line}:${end.column})`
+    }
+
+    public static eof(span: Span) {
+        return new Token(TokenKind.EndOfFile, span)
     }
 
     public static error(span: Span) {
