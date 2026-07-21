@@ -341,7 +341,7 @@ export class Tokenizer {
 
     private is_symbol(): boolean {
         return SYMBOLS.some(([symbol, _]) => {
-            this.source.startsWith(symbol, this.cursor)
+            return this.source.startsWith(symbol, this.cursor)
         })
     }
 
