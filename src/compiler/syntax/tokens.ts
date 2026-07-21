@@ -16,7 +16,7 @@ export enum TokenKind {
     Escape, // "\"
 
     // elements
-    Timestamp, // "00:00.000"
+    Timecode, // "00:00.000"
     Word, // abc123
     String, // "hey"
     Integer, // 1234

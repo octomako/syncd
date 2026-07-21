@@ -33,8 +33,8 @@ describe("tokenizer: valid input", () => {
     const cases = [
         ["integer", "123", TokenKind.Integer],
         ["float", "12.5", TokenKind.Float],
-        ["timestamp with minutes", "12:34", TokenKind.Timestamp],
-        ["complete timestamp", "12:34:56.7", TokenKind.Timestamp],
+        ["timestamp with minutes", "12:34", TokenKind.Timecode],
+        ["complete timestamp", "12:34:56.7", TokenKind.Timecode],
         ["word", "hello_123", TokenKind.Word],
     ] as const
 

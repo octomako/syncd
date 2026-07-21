@@ -113,7 +113,7 @@ export class Tokenizer {
         let valid = true
 
         if (this.peek() === ":") {
-            kind = TokenKind.Timestamp
+            kind = TokenKind.Timecode
             valid = this.parse_timestamp_tail()
         } else if (this.consume(".")) {
             kind = TokenKind.Float
