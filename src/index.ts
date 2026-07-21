@@ -3,39 +3,46 @@ import { Tokenizer } from "@compiler/syntax/tokenizer"
 import { TokenKind, Token } from "@compiler/syntax/tokens"
 import { Emitter } from "@compiler/diagnostics/emitter"
 import { Sink } from "@compiler/diagnostics/sink"
+import { Parser } from "@compiler/syntax/parser"
 
-const source = await file("./examples/little_star.syncd")
+const source = await file("./examples/plain.syncd")
     .text()
     .then((source) => {
         return source.replace(/\r\n?/g, "\n") // normalize CRLF
     })
 
-const sink = new Sink()
-const emitter = new Emitter(sink)
-const tokenizer = new Tokenizer(source, emitter)
+function tokens(source: string) {
+    const sink = new Sink()
+    const emitter = new Emitter(sink)
+    const tokenizer = new Tokenizer(source, emitter)
 
-const buffer: Token[] = []
+    const buffer: Token[] = []
 
-while (true) {
-    const token = tokenizer.next_token()
+    while (true) {
+        const token = tokenizer.next()
 
-    if (token === null) {
-        break
+        if (token.kind === TokenKind.EndOfFile) {
+            break
+        }
+
+        buffer.push(token)
     }
 
-    buffer.push(token)
+    buffer.forEach((token) => {
+        console.log(token.tostring(token))
+    })
 }
 
-// reconstructed source
-// no trivia included (except newlines)
-for (let token of buffer) {
-    if (token.kind === TokenKind.Header) {
-        console.write("---\n")
-    }
+function parse(source: string) {
+    const sink = new Sink()
+    const emitter = new Emitter(sink)
+    const tokenizer = new Tokenizer(source, emitter)
+    const parser = new Parser(tokenizer, emitter)
 
-    console.write(tokenizer.read(token.span))
-
-    if (token.kind === TokenKind.Header) {
-        console.write("---")
-    }
+    const document = parser.parse()
+    console.log(document)
+    console.log(sink.drain())
 }
+
+tokens(source)
+parse(source)

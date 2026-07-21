@@ -1,19 +1,23 @@
+import type { HeaderMetadata } from "@compiler/metadata"
 import type { Span } from "@compiler/source/span"
 
 interface Node {
     span: Span
 }
 
-export interface Document extends Node {
+export interface Document {
+    header?: Header
     declarations: Declaration[]
 }
 
-type Declaration = Header | Line
+type Declaration = Line
 
 // ---
 // title = "test"
 // ---
-export interface Header extends Node {}
+export interface Header extends Node {
+    metadata: HeaderMetadata
+}
 
 // [00:00 -> 00:04] Hello world!
 export interface Line extends Node {
