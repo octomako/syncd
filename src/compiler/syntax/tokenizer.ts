@@ -15,21 +15,22 @@ export class Tokenizer {
     ) {}
 
     public next(): Token {
-        // eat header and parse toml
-        if (!this.has_header && this.cursor === 0 && this.is_header_boundary()) {
-            this.has_header = true
-            return this.parse_header()
+        // header and toml
+        if (!this.has_header && this.cursor === 0) {
+            this.eat_whitespace()
+
+            if (this.is_header_boundary()) {
+                const header = this.parse_header()
+                this.has_header = true
+                return header
+            }
         }
 
-        this.eat_horizontal_whitespace()
+        this.eat_whitespace()
 
         const next = this.peek()
         if (next === null) {
             return Token.eof(Span.cursor(this.position()))
-        }
-
-        if (next == "\n") {
-            return this.parse_newline()
         }
 
         // match number/timestamp
@@ -231,18 +232,6 @@ export class Tokenizer {
         return this.column === 1 && this.source.startsWith("---", this.cursor)
     }
 
-    private parse_newline(): Token {
-        const start = this.position()
-
-        if (!this.consume("\n")) {
-            const span = Span.cursor(start)
-            this.emitter.expected_newline(span)
-            return Token.error(span)
-        }
-
-        return new Token(TokenKind.Newline, new Span(start, this.position()))
-    }
-
     // navigation and inspection
 
     private peek(): string | null {
@@ -316,8 +305,14 @@ export class Tokenizer {
         return new Position(this.line, this.column, this.cursor)
     }
 
-    private eat_horizontal_whitespace(): void {
-        while (this.peek() === " " || this.peek() === "\t") {
+    private eat_whitespace(): void {
+        while (true) {
+            const next = this.peek()
+
+            if (next !== " " && next !== "\t" && next !== "\n") {
+                break
+            }
+
             this.advance()
         }
     }

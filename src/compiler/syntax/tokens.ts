@@ -14,7 +14,6 @@ export enum TokenKind {
     Comma, // ,
     Hash, // #
     Escape, // "\"
-    Newline, // \n
 
     // elements
     Timestamp, // "00:00.000"
