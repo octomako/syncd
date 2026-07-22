@@ -2,8 +2,8 @@ import type { Emitter } from "@compiler/diagnostics/emitter"
 import type { Tokenizer } from "./tokenizer"
 import { TokenKind, type Token } from "./tokens"
 import { Span } from "@compiler/source/span"
-import { HeaderMetadata } from "@compiler/metadata"
-import type { Document, Header, Line, Timecode, Timestamp, Word } from "./ast"
+import type { Document, Header, HeaderMetadata, Line, Timecode, Timestamp, Word } from "./ast"
+import { TOML } from "bun"
 
 function unimplemented(): never {
     throw new Error("unimplemented")
@@ -42,8 +42,10 @@ export class Parser {
         const header = this.expect(TokenKind.Header)
         const source = this.tokenizer.read(header.span)
 
+        const result = TOML.parse(source)
+
         return {
-            metadata: new HeaderMetadata(source),
+            metadata: result as HeaderMetadata,
             span: header.span,
         }
     }

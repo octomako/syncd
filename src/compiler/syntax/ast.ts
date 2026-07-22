@@ -1,4 +1,3 @@
-import type { HeaderMetadata } from "@compiler/metadata"
 import type { Span } from "@compiler/source/span"
 
 interface Node {
@@ -9,6 +8,8 @@ export interface Document {
     header?: Header
     declarations: Declaration[]
 }
+
+export type HeaderMetadata = Record<string, unknown>
 
 type Declaration = Line
 
