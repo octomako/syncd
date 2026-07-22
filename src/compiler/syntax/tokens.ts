@@ -52,10 +52,6 @@ export class Token {
         public span: Span,
     ) {}
 
-    public lexeme(source: string, token: Token): string {
-        return source.slice(token.span.start.offset, token.span.end.offset)
-    }
-
     public tostring(token: Token): string {
         const start = token.span.start
         const end = token.span.end

@@ -11,38 +11,11 @@ const source = await file("./examples/plain.syncd")
         return source.replace(/\r\n?/g, "\n") // normalize CRLF
     })
 
-function tokens(source: string) {
-    const sink = new Sink()
-    const emitter = new Emitter(sink)
-    const tokenizer = new Tokenizer(source, emitter)
+const sink = new Sink()
+const emitter = new Emitter(sink)
+const tokenizer = new Tokenizer(source, emitter)
+const parser = new Parser(tokenizer, emitter)
 
-    const buffer: Token[] = []
-
-    while (true) {
-        const token = tokenizer.next()
-
-        if (token.kind === TokenKind.EndOfFile) {
-            break
-        }
-
-        buffer.push(token)
-    }
-
-    buffer.forEach((token) => {
-        console.log(token.tostring(token))
-    })
-}
-
-function parse(source: string) {
-    const sink = new Sink()
-    const emitter = new Emitter(sink)
-    const tokenizer = new Tokenizer(source, emitter)
-    const parser = new Parser(tokenizer, emitter)
-
-    const document = parser.parse()
-    console.log(document)
-    console.log(sink.drain())
-}
-
-tokens(source)
-parse(source)
+const document = parser.parse()
+console.log(document)
+console.log(sink.drain())

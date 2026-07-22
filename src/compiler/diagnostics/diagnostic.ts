@@ -24,6 +24,10 @@ export class Diagnostic {
         return new Diagnostic(message, Severity.Error)
     }
 
+    public static warn(message: string) {
+        return new Diagnostic(message, Severity.Warning)
+    }
+
     public label(span: Span, message?: string): void {
         this.labels.push(new Label(span, message))
     }
