@@ -2,7 +2,7 @@ import type { Emitter } from "@compiler/diagnostics/emitter"
 import type { Tokenizer } from "./tokenizer"
 import { TokenKind, type Token } from "./tokens"
 import { Span } from "@compiler/source/span"
-import type { Document, Header, HeaderMetadata, Line, Timecode, Timestamp, Word } from "./ast"
+import type { Document, Header, HeaderMetadata, Cue, Timecode, Timestamp, Word } from "./ast"
 import { TOML } from "bun"
 
 function unimplemented(): never {
@@ -21,7 +21,7 @@ export class Parser {
 
     public parse(): Document {
         let document: Document = {
-            declarations: [],
+            cues: [],
         }
 
         const next = this.peek()
@@ -30,7 +30,7 @@ export class Parser {
         }
 
         while (!this.eof()) {
-            document.declarations.push(this.parse_line())
+            document.cues.push(this.parse_line())
         }
 
         return document
@@ -50,27 +50,27 @@ export class Parser {
         }
     }
 
-    private parse_line(): Line {
+    private parse_line(): Cue {
         const timestamp = this.parse_timestamp()
         const start_position = timestamp.span.start
 
-        const words = []
+        const content = []
         let end_position
 
         while (!this.eof() && !this.at(TokenKind.LBrace)) {
             const word = this.parse_word()
             end_position = word.span.end
 
-            words.push(word)
+            content.push(word)
         }
 
-        if (words.length === 0) {
+        if (content.length === 0) {
             unimplemented()
         }
 
         return {
             timestamp: timestamp,
-            words: words,
+            content: content,
             span: new Span(start_position, end_position!),
         }
     }
