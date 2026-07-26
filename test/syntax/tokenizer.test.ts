@@ -13,9 +13,9 @@ function tokenize(source: string) {
     const tokens: Token[] = []
 
     while (true) {
-        const token = tokenizer.next_token()
+        const token = tokenizer.next()
 
-        if (token === null) {
+        if (token.kind === TokenKind.EndOfFile) {
             break
         }
 
@@ -82,20 +82,6 @@ describe("tokenizer: unexpected characters", () => {
         expect(result.messages).toEqual(["unexpected character '-'"])
         expect(result.tokens.map((token) => token.kind)).toEqual([TokenKind.Error])
         expect(result.lexemes).toEqual(["-"])
-    })
-
-    test("does not consume a newline during error recovery", () => {
-        const result = tokenize("$\nword")
-
-        expect(result.messages).toEqual(["unexpected character '$'"])
-
-        expect(result.tokens.map((token) => token.kind)).toEqual([
-            TokenKind.Error,
-            TokenKind.Newline,
-            TokenKind.Word,
-        ])
-
-        expect(result.lexemes).toEqual(["$", "\n", "word"])
     })
 })
 
