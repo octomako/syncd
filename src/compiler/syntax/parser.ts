@@ -2,7 +2,15 @@ import type { Emitter } from "@compiler/diagnostics/emitter"
 import type { Tokenizer } from "./tokenizer"
 import { TokenKind, type Token } from "./tokens"
 import { Span } from "@compiler/source/span"
-import type { Document, Header, HeaderMetadata, Cue, Timecode, Timestamp, Word } from "./ast"
+import type {
+    Document,
+    Header,
+    HeaderMetadata,
+    Cue,
+    Timecode,
+    Timestamp,
+    Word,
+} from "@compiler/ast"
 import { TOML } from "bun"
 
 function unimplemented(): never {
